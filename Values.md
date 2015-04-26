@@ -57,3 +57,17 @@ To support both synchronous return values and asynchronous calls, *begin* detect
   // OK: Will safely be synchronous
   then(function() { return possiblyUndefined || null }).
 ```
+
+To assist with this, most statements also include a version of the statement which assumes the result is synchronous, ie. that the statement will always return a value but uninvertently return an `undefined` value. 
+
+```js
+  // OK: Will safely by synchronous 
+  then.sync(function() { return possiblyUndefined ).
+```
+
+Note that if the function does attempt to return an asynchronous result, it will be ignored. A null result will always occur first and the asynchronous result will be ignored. 
+
+```js
+  // WARNING: This will result in null, any results later will be ignored
+  then.sync(function() { setTimeout(this, 1000, null, "this will be ignored") });
+```
