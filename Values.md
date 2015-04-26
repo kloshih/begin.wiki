@@ -51,7 +51,9 @@ For example,
 To support both synchronous return values and asynchronous calls, *begin* detects return values that are not `undefined`. When implementing a function for *begin* to call which intends to return a value. Remember to check the return value. 
 
 ```js
-  then(function() { return possiblyUndefined }).                 // WARNING: may appear to be async if undefined
-  then(function() { return possiblyUndefined || null }).         // Will safely be sync
-```
+  // WARNING: may appear to be async if undefined
+  then(function() { return possiblyUndefined }).
 
+  // OK: Will safely be synchronous
+  then(function() { return possiblyUndefined || null }).
+```
