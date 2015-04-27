@@ -1,5 +1,7 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Then Statement**
 
+<a name="then" href="Then#then">#</a> **then**(*func*)
+
 ```js
   begin().
     then(function() {
