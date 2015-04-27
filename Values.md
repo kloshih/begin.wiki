@@ -58,6 +58,8 @@ To support both synchronous return values and asynchronous calls, *begin* detect
   then(function() { return possiblyUndefined || null }).
 ```
 
+<a name="Values#sync" href="Values#sync">#</a> *statement*.**sync**(...)
+
 To assist with this, most statements also include a version of the statement which assumes the result is synchronous, ie. that the statement will always return a value but uninvertently return an `undefined` value. 
 
 ```js
@@ -69,5 +71,17 @@ Note that if the function does attempt to return an asynchronous result, it will
 
 ```js
   // WARNING: This will result in null, any results later will be ignored
-  then.sync(function() { setTimeout(this, 1000, null, "this will be ignored") });
+  then.sync(function() { setTimeout(this, 1000, null, "will be ignored") });
 ```
+
+The following statements have a sync version. 
+
+- [then.sync](Then)
+- [if.sync](If), [elseif.sync](If#elseif) and [unless.sync](If#unless)
+- [case.sync](Case) and [when.sync](Case#when)
+- [while.sync](While) and [until.sync](Until)
+- [each.sync](Each)
+- [stream.sync](Stream)
+- [wait.sync](Wait)
+- [catch.sync](Catch)
+- [finally.sync](Finally)
