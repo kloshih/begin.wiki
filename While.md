@@ -15,11 +15,14 @@
       }).
       then(function(params) {
         var key = params[0], value = params[1];
+        if (value == 'quit') {
+          done = true;
+          return null;
+        }
         var stream = streamForMessage(value);
         stream.write(value, 'utf8', this);
       }).
     end().
-    then().
   end();
 ```
 
