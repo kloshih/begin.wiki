@@ -107,6 +107,15 @@ begin().
     }).
   end().
 
+  /* Log all of the bar documents */
+  then(function() {
+    this.barColl.find().toArray(this);
+  }).
+  then(function(docs) {
+    console.log(docs);
+    return null;
+  }).
+
   // When everything's finished, close the db
   then()
     this.db.close(false, this);
