@@ -59,19 +59,6 @@ countLinesInFile("/path/to/some/file", function(err, lineCount) {
 var begin = require('begin');
 var MongoClient = require('mongodb').MongoClient;
 
-function insertDummyData(coll, count) {
-  return begin().
-    each(count).
-      then(function(val) {
-        this.fooColl.insertOne({x:val}, {w:1}, this);
-      }).
-    end().
-  end();
-}
-
-function transformData() {
-}
-
 begin().
   then(function() {
     MongoClient.connect('mongodb://localhost:27017/mydb', this);
