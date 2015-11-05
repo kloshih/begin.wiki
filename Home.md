@@ -69,8 +69,8 @@ begin().
   // then(function() { ...; return null; })
   thenSync(function(db) {
     this.db = db;
-    this.fooColl = this.db.collection('my-foo');
-    this.barColl = this.db.collection('my-bar');
+    this.fooColl = this.db.collection('foo');
+    this.barColl = this.db.collection('bar');
   }).
 
   // Drop the collections
