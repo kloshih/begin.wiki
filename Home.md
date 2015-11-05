@@ -70,6 +70,14 @@ begin().
   }).
   parallel().
     then(function() {
+      this.fooColl.drop(this);
+    }).
+    then(function() {
+      this.barColl.drop(this);
+    }).
+  end().
+  parallel().
+    then(function() {
       this.fooColl.ensureIndex('x', {x:1}, this);
     }).
     then(function() {
