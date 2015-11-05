@@ -53,3 +53,56 @@ countLinesInFile("/path/to/some/file", function(err, lineCount) {
     console.log(lineCount + " lines in file");
 });
 ```
+
+
+```js
+var begin = require('begin');
+var MongoClient = require('mongodb').MongoClient;
+
+function insertDummyData(coll, count) {
+  return begin().
+    each(count).
+      then(function(val) {
+        this.fooColl.insertOne({x:val}, {w:1}, this);
+      }).
+    end().
+  end();
+}
+
+function transformData() {
+}
+
+begin().
+  then(function() {
+    MongoClient.connect('mongodb://localhost:27017/mydb', this);
+  }).
+  thenSync(function(db) {
+    this.db = db;
+    this.fooColl = this.db.collection('my-foo');
+    this.barColl = this.db.collection('my-bar');
+  }).
+  parallel().
+    then(function() {
+      this.fooColl.ensureIndex('x', {x:1}, this);
+    }).
+    then(function() {
+      this.barColl.ensureIndex('y', {y:1}, this);
+    }).
+    each(100).
+      then(function(val) {
+        this.fooColl.insertOne({x:val}, {w:1}, this);
+      }).
+    end().
+  end().
+  stream(function() { return this.fooColl.find().stream() }).
+    then(function(doc) {
+      if ((doc.x % 2) == 1)
+        return null;
+      this.barColl.insertOne({ y:doc.x / 2 }, {w:1}, this);
+    }).
+  end().
+  then()
+    this.db.close(false, this);
+  }).
+end();
+```
