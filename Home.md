@@ -60,14 +60,20 @@ var begin = require('begin');
 var MongoClient = require('mongodb').MongoClient;
 
 begin().
+  // Connect to MongoDB
   then(function() {
     MongoClient.connect('mongodb://localhost:27017/mydb', this);
   }).
+
+  // Get the collections. The thenSync() can also be written as:
+  // then(function() { ...; return null; })
   thenSync(function(db) {
     this.db = db;
     this.fooColl = this.db.collection('my-foo');
     this.barColl = this.db.collection('my-bar');
   }).
+
+  // Drop the collections
   parallel().
     then(function() {
       this.fooColl.drop(this);
@@ -76,6 +82,8 @@ begin().
       this.barColl.drop(this);
     }).
   end().
+
+  // Ensure indexes and plug in some data
   parallel().
     then(function() {
       this.fooColl.ensureIndex('x', {x:1}, this);
@@ -89,6 +97,8 @@ begin().
       }).
     end().
   end().
+
+  // Stream the foo collection, copy and transform every other doc into then bar collection
   stream(function() { return this.fooColl.find().stream() }).
     then(function(doc) {
       if ((doc.x % 2) == 1)
@@ -96,6 +106,8 @@ begin().
       this.barColl.insertOne({ y:doc.x / 2 }, {w:1}, this);
     }).
   end().
+
+  // When everything's finished, close the db
   then()
     this.db.close(false, this);
   }).
